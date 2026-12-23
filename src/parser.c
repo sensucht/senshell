@@ -38,3 +38,20 @@ int parsePiped(char *input, char **args1,
 
   return 1; // pipe exists
 }
+
+int splitPipes(
+    char *input,
+    char **args) { // splits input and counts how many pipes were found
+  int pipeCnt = 0;
+  char *token = strtok(input, "|");
+
+  while (token != NULL && pipeCnt < MAX_COMMANDS) {
+    // Trim leading spaces
+    while (*token == ' ')
+      token++;
+    args[pipeCnt++] = token;
+    token = strtok(NULL, "|");
+  }
+
+  return pipeCnt;
+}

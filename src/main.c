@@ -4,7 +4,8 @@
 
 int main() {
   char input[MAX_INPUT];
-  char *args1[MAX_ARGS], *args2[MAX_ARGS];
+  char *cmds[MAX_COMMANDS];
+  char *args[MAX_ARGS];
 
   printBanner();
 
@@ -16,23 +17,18 @@ int main() {
       continue;
     }
 
-    char *left, *right;
+    int numCmds = splitPipes(input, cmds);
+    if (numCmds == 1) {
+      parseInput(cmds[0], args);
 
-    // checks if input contains pipe
-    if (parsePiped(input, &left, &right)) {
-      parseInput(left, args1);
-      parseInput(right, args2);
-
-      executePipedCommands(args1, args2);
-    } else {
-      parseInput(input, args1);
-
-      // we handle built ins first
-      if (builtInCommands(args1)) {
+      // we handle built-ins first
+      if (builtInCommands(args)) {
         continue;
       }
 
-      executeCommands(args1);
+      executeCommands(args);
+    } else if (numCmds > 1) {
+      executePipedCommands(cmds, numCmds);
     }
   }
 

@@ -11,7 +11,7 @@ void printDir();
 // command functions
 int builtInCommands(char **args);
 void executeCommands(char **args);
-void executePipedCommands(char **args1, char **args2);
+void executePipedCommands(char **cmds, int numCmds);
 
 #endif /* ifndef SHELL_H                                                       \
         */
